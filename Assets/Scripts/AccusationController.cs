@@ -8,6 +8,12 @@ public class AccusationController : MonoBehaviour
     [Tooltip("Assign a UI Text or TMP_Text (swap the type if you're using TextMeshPro)")]
     public Text resultText;
 
+    void Start()
+    {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
     public void Accuse(int witnessIndex)
     {
         if (GameManager.Instance == null)
