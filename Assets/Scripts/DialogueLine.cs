@@ -5,7 +5,11 @@ using UnityEngine;
 public class DialogueLine : MonoBehaviour
 {
     [TextArea] public string line;
+    public AudioClip audioClip;
 
     public void SetLine(string newLine) => line = newLine;
     public string GetLine() => line;
+
+    public void SetAudio(AudioClip clip) => audioClip = clip;
+    public AudioClip GetAudio() => audioClip;
 }

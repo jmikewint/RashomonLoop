@@ -17,6 +17,7 @@ public class WitnessVariant
 
     [Header("Dialogue (optional - requires DialogueLine component)")]
     [TextArea] public string dialogueOverride;
+    public AudioClip dialogueAudioOverride;
 }
 
 // Attach this to: doors, props, NPCs, anything that changes between retellings.
@@ -55,10 +56,13 @@ public class VariancePoint : MonoBehaviour
             if (v.overridePosition)
                 transform.position = v.positionOverride;
 
-            if (!string.IsNullOrEmpty(v.dialogueOverride))
+            var dialogue = GetComponent<DialogueLine>();
+            if (dialogue != null)
             {
-                var dialogue = GetComponent<DialogueLine>();
-                if (dialogue != null) dialogue.SetLine(v.dialogueOverride);
+                if (!string.IsNullOrEmpty(v.dialogueOverride))
+                    dialogue.SetLine(v.dialogueOverride);
+                if (v.dialogueAudioOverride != null)
+                    dialogue.SetAudio(v.dialogueAudioOverride);
             }
             return;
         }
